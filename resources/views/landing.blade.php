@@ -5,14 +5,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Relux - Achetez & Vendez en Afrique</title>
     <meta name="description" content="Relux est la marketplace numero 1 en Afrique. Achetez et vendez vos articles facilement avec paiement Mobile Money.">
+
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://relux.iues-insambot.com/">
+    <meta property="og:title" content="Relux - Achetez & Vendez en Afrique">
+    <meta property="og:description" content="La marketplace qui connecte des millions d'acheteurs et vendeurs a travers l'Afrique. Paiement Mobile Money securise. MTN, Orange, Airtel.">
+    <meta property="og:image" content="https://relux.iues-insambot.com/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="Relux">
+    <meta property="og:locale" content="fr_FR">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Relux - Achetez & Vendez en Afrique">
+    <meta name="twitter:description" content="La marketplace qui connecte des millions d'acheteurs et vendeurs a travers l'Afrique. Paiement Mobile Money securise.">
+    <meta name="twitter:image" content="https://relux.iues-insambot.com/images/og-image.png">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --gold: #E5A100;
-            --gold-dark: #CC8800;
-            --gold-light: #FFF8E7;
+            --primary: #2B2D6E;
+            --primary-dark: #1E1F4D;
+            --secondary: #7B3FA0;
+            --accent: #E84C8A;
+            --accent-light: #FFF0F5;
+            --primary-light: #F0EDF8;
             --green: #00875A;
             --dark: #1A1A2E;
         }
@@ -27,34 +48,28 @@
             padding: 16px 0;
             position: fixed; top: 0; width: 100%; z-index: 1000;
         }
-        .navbar-relux .logo-icon {
-            width: 40px; height: 40px; border-radius: 10px;
-            background: linear-gradient(135deg, #FFD700, #E5A100);
-            display: inline-flex; align-items: center; justify-content: center;
-            font-size: 20px; color: #fff;
-        }
-        .navbar-relux .brand-name { font-size: 24px; font-weight: 800; color: var(--gold); font-style: italic; }
+        .navbar-relux .logo-img { height: 42px; width: auto; }
         .nav-links a { color: #495057; text-decoration: none; font-weight: 500; font-size: 15px; padding: 8px 16px; border-radius: 10px; transition: .2s; }
-        .nav-links a:hover { background: var(--gold-light); color: var(--gold-dark); }
-        .btn-download { background: var(--gold); color: #fff; border: none; border-radius: 12px; padding: 10px 24px; font-weight: 700; font-size: 14px; transition: .2s; }
-        .btn-download:hover { background: var(--gold-dark); color: #fff; transform: translateY(-1px); box-shadow: 0 4px 15px rgba(229,161,0,.4); }
+        .nav-links a:hover { background: var(--primary-light); color: var(--primary); }
+        .btn-download { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; border: none; border-radius: 12px; padding: 10px 24px; font-weight: 700; font-size: 14px; transition: .2s; }
+        .btn-download:hover { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; transform: translateY(-1px); box-shadow: 0 4px 15px rgba(43,45,110,.4); }
 
         /* Hero */
         .hero {
             padding: 160px 0 100px;
-            background: linear-gradient(135deg, #FFFDF7 0%, #FFF8E7 50%, #FFF3D6 100%);
+            background: linear-gradient(135deg, #F8F7FD 0%, #F0EDF8 50%, #FFF0F5 100%);
             position: relative;
             overflow: hidden;
         }
         .hero::before {
             content: ''; position: absolute; top: -200px; right: -200px;
             width: 600px; height: 600px; border-radius: 50%;
-            background: radial-gradient(circle, rgba(229,161,0,.08) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(123,63,160,.08) 0%, transparent 70%);
         }
         .hero::after {
             content: ''; position: absolute; bottom: -100px; left: -100px;
             width: 400px; height: 400px; border-radius: 50%;
-            background: radial-gradient(circle, rgba(0,135,90,.06) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(232,76,138,.06) 0%, transparent 70%);
         }
         .hero h1 {
             font-size: 56px; font-weight: 900; line-height: 1.1;
@@ -62,7 +77,7 @@
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
         .hero h1 span {
-            background: linear-gradient(135deg, #FFD700, #E5A100);
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
         .hero p { font-size: 20px; color: #6C757D; line-height: 1.6; max-width: 500px; }
@@ -73,7 +88,7 @@
             box-shadow: 0 2px 10px rgba(0,0,0,.06);
             display: flex; align-items: center; gap: 8px;
         }
-        .hero-badges .badge-item i { color: var(--gold); }
+        .hero-badges .badge-item i { color: var(--secondary); }
         .store-buttons { display: flex; gap: 12px; margin-top: 32px; }
         .store-btn {
             display: flex; align-items: center; gap: 10px;
@@ -105,7 +120,7 @@
         /* Stats */
         .stats-section { padding: 60px 0; background: #fff; border-bottom: 1px solid #F1F3F5; }
         .stat-item { text-align: center; }
-        .stat-item .number { font-size: 42px; font-weight: 900; color: var(--gold); }
+        .stat-item .number { font-size: 42px; font-weight: 900; color: var(--primary); }
         .stat-item .label { font-size: 15px; color: #868E96; font-weight: 500; margin-top: 4px; }
 
         /* Features */
@@ -116,7 +131,7 @@
             background: #FAFBFC; border-radius: 24px; padding: 40px 32px;
             text-align: center; transition: .3s; height: 100%; border: 1px solid transparent;
         }
-        .feature-card:hover { background: #fff; border-color: rgba(229,161,0,.2); box-shadow: 0 10px 40px rgba(229,161,0,.08); transform: translateY(-4px); }
+        .feature-card:hover { background: #fff; border-color: rgba(123,63,160,.2); box-shadow: 0 10px 40px rgba(123,63,160,.08); transform: translateY(-4px); }
         .feature-icon {
             width: 64px; height: 64px; border-radius: 16px;
             display: inline-flex; align-items: center; justify-content: center;
@@ -126,7 +141,7 @@
         .feature-card p { font-size: 15px; color: #6C757D; line-height: 1.6; margin: 0; }
 
         /* App Screens */
-        .app-screens { padding: 100px 0; background: linear-gradient(180deg, #FFFDF7 0%, #fff 100%); }
+        .app-screens { padding: 100px 0; background: linear-gradient(180deg, #F8F7FD 0%, #fff 100%); }
         .screen-card {
             background: #fff; border-radius: 24px; overflow: hidden;
             box-shadow: 0 4px 20px rgba(0,0,0,.06); transition: .3s;
@@ -137,16 +152,16 @@
             padding: 16px 20px; font-weight: 600; font-size: 15px;
             display: flex; align-items: center; gap: 8px;
         }
-        .screen-card .screen-label i { color: var(--gold); }
+        .screen-card .screen-label i { color: var(--secondary); }
 
         /* How it works */
-        .how-it-works { padding: 100px 0; background: var(--dark); color: #fff; }
+        .how-it-works { padding: 100px 0; background: var(--primary); color: #fff; }
         .how-it-works .section-title { color: #fff; }
         .how-it-works .section-sub { color: rgba(255,255,255,.5); }
         .step-card { text-align: center; position: relative; }
         .step-number {
             width: 60px; height: 60px; border-radius: 50%;
-            background: linear-gradient(135deg, #FFD700, #E5A100);
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
             display: inline-flex; align-items: center; justify-content: center;
             font-size: 24px; font-weight: 800; color: #fff; margin-bottom: 20px;
         }
@@ -165,31 +180,31 @@
             display: flex; align-items: center; gap: 12px;
             font-weight: 600; font-size: 15px; border: 1px solid #F1F3F5;
         }
-        .payment-item i { font-size: 24px; color: var(--gold); }
+        .payment-item i { font-size: 24px; color: var(--secondary); }
         .payment-countries {
             display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 24px;
         }
         .payment-countries span {
-            background: var(--gold-light); color: var(--gold-dark); padding: 6px 16px;
+            background: var(--primary-light); color: var(--primary); padding: 6px 16px;
             border-radius: 50px; font-size: 13px; font-weight: 600;
         }
 
         /* CTA */
         .cta-section {
             padding: 100px 0; text-align: center;
-            background: linear-gradient(135deg, var(--gold-light) 0%, #FFF3D6 100%);
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent-light) 100%);
         }
         .cta-section h2 { font-size: 44px; font-weight: 800; margin-bottom: 16px; }
         .cta-section p { font-size: 18px; color: #6C757D; margin-bottom: 40px; max-width: 500px; margin-left: auto; margin-right: auto; }
 
         /* Footer */
-        .footer { background: var(--dark); color: rgba(255,255,255,.6); padding: 60px 0 30px; }
+        .footer { background: var(--primary-dark); color: rgba(255,255,255,.6); padding: 60px 0 30px; }
         .footer h6 { color: #fff; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; }
         .footer a { color: rgba(255,255,255,.5); text-decoration: none; font-size: 14px; display: block; margin-bottom: 10px; transition: .2s; }
-        .footer a:hover { color: var(--gold); }
+        .footer a:hover { color: var(--accent); }
         .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding-top: 24px; margin-top: 40px; text-align: center; font-size: 13px; }
         .social-links a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,.08); margin: 0 4px; font-size: 18px; }
-        .social-links a:hover { background: var(--gold); color: #fff; }
+        .social-links a:hover { background: var(--accent); color: #fff; }
 
         /* Mobile menu */
         .mobile-toggle {
@@ -199,7 +214,7 @@
         .mobile-menu {
             display: none; position: fixed; top: 73px; left: 0; right: 0;
             background: #fff; padding: 16px 24px; box-shadow: 0 8px 30px rgba(0,0,0,.1);
-            z-index: 999; border-bottom: 2px solid var(--gold-light);
+            z-index: 999; border-bottom: 2px solid var(--primary-light);
         }
         .mobile-menu.open { display: block; }
         .mobile-menu a {
@@ -207,7 +222,7 @@
             font-weight: 600; font-size: 16px; border-bottom: 1px solid #F1F3F5;
         }
         .mobile-menu a:last-child { border: none; }
-        .mobile-menu a:hover { color: var(--gold); }
+        .mobile-menu a:hover { color: var(--secondary); }
 
         /* Responsive */
         @media (max-width: 992px) {
@@ -267,8 +282,7 @@
 <nav class="navbar-relux">
     <div class="container d-flex align-items-center justify-content-between">
         <a href="#" class="d-flex align-items-center gap-2 text-decoration-none">
-            <div class="logo-icon"><i class="bi bi-bag-fill"></i></div>
-            <span class="brand-name">Relux</span>
+            <img src="/images/logo-relux.png" alt="Relux" class="logo-img">
         </a>
         <div class="nav-links d-none d-md-flex align-items-center gap-1">
             <a href="#fonctionnalites">Fonctionnalites</a>
@@ -382,7 +396,7 @@
         <div class="row g-4">
             <div class="col-md-6 col-lg-4 fade-up">
                 <div class="feature-card">
-                    <div class="feature-icon" style="background:var(--gold-light);color:var(--gold);">
+                    <div class="feature-icon" style="background:var(--primary-light);color:var(--primary);">
                         <i class="bi bi-camera"></i>
                     </div>
                     <h5>Publiez en 30 secondes</h5>
@@ -409,7 +423,7 @@
             </div>
             <div class="col-md-6 col-lg-4 fade-up">
                 <div class="feature-card">
-                    <div class="feature-icon" style="background:#FCE4EC;color:#E91E63;">
+                    <div class="feature-icon" style="background:var(--accent-light);color:var(--accent);">
                         <i class="bi bi-heart"></i>
                     </div>
                     <h5>Favoris & alertes</h5>
@@ -427,7 +441,7 @@
             </div>
             <div class="col-md-6 col-lg-4 fade-up">
                 <div class="feature-card">
-                    <div class="feature-icon" style="background:#F3E5F5;color:#9C27B0;">
+                    <div class="feature-icon" style="background:#F3E5F5;color:var(--secondary);">
                         <i class="bi bi-globe-americas"></i>
                     </div>
                     <h5>Multi-pays</h5>
@@ -542,7 +556,7 @@
 <!-- CTA -->
 <section class="cta-section" id="telecharger">
     <div class="container">
-        <h2>Pret a rejoindre <span style="color:var(--gold);">Relux</span> ?</h2>
+        <h2>Pret a rejoindre <span style="color:var(--secondary);">Relux</span> ?</h2>
         <p>Telechargez l'application gratuitement et commencez a acheter ou vendre des aujourd'hui.</p>
 
         <div class="store-buttons justify-content-center">
@@ -570,8 +584,7 @@
         <div class="row g-4">
             <div class="col-lg-4">
                 <div class="d-flex align-items-center gap-2 mb-3">
-                    <div class="logo-icon" style="width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#FFD700,#E5A100);display:inline-flex;align-items:center;justify-content:center;font-size:18px;color:#fff;"><i class="bi bi-bag-fill"></i></div>
-                    <span style="font-size:22px;font-weight:800;color:#FFD700;font-style:italic;">Relux</span>
+                    <img src="/images/logo-relux.png" alt="Relux" style="height:38px;width:auto;">
                 </div>
                 <p style="font-size:14px;max-width:300px;">La marketplace numero 1 en Afrique pour acheter et vendre tout type de produits.</p>
                 <div class="social-links mt-3">

@@ -55,6 +55,24 @@
     </div>
 </div>
 
+{{-- Commission Banner --}}
+@if($stats['commission_total'] > 0)
+<div class="mb-4 p-3 d-flex align-items-center justify-content-between" style="background:linear-gradient(135deg,#FFF8E7,#FFF3D6);border-radius:14px;">
+    <div class="d-flex align-items-center gap-3">
+        <div class="stat-icon" style="background:var(--gold);color:#fff;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;">
+            <i class="bi bi-percent"></i>
+        </div>
+        <div>
+            <div style="font-size:13px;color:#868E96;font-weight:500;">Total des commissions gagnees</div>
+            <div style="font-size:24px;font-weight:800;color:var(--gold-dark);">{{ number_format($stats['commission_total']) }} FCFA</div>
+        </div>
+    </div>
+    <a href="{{ route('admin.settings.index') }}" class="btn btn-sm btn-outline-gold" style="border-radius:10px;">
+        <i class="bi bi-gear me-1"></i> Configurer
+    </a>
+</div>
+@endif
+
 <div class="row g-4">
     <!-- Recent Products -->
     <div class="col-xl-8">

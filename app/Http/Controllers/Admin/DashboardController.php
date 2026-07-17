@@ -20,6 +20,7 @@ class DashboardController extends Controller
             'total_orders' => Order::count(),
             'pending_orders' => Order::where('status', 'pending')->count(),
             'revenue' => Order::whereIn('status', ['completed', 'delivered'])->sum('amount'),
+            'commission_total' => Order::whereIn('status', ['completed', 'delivered'])->sum('commission_amount'),
         ];
 
         $recentProducts = Product::with(['user:id,name', 'category:id,name'])

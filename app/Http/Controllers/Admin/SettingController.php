@@ -24,8 +24,9 @@ class SettingController extends Controller
         }
 
         $kpayMode = Setting::get('kpay_mode', 'test');
+        $commission = Setting::get('sales_commission', '5');
 
-        return view('admin.settings.index', compact('settings', 'kpayMode'));
+        return view('admin.settings.index', compact('settings', 'kpayMode', 'commission'));
     }
 
     public function update(Request $request)
@@ -35,6 +36,7 @@ class SettingController extends Controller
             'kpay_secret_key' => 'nullable|string|max:500',
             'kpay_webhook_secret' => 'nullable|string|max:500',
             'kpay_mode' => 'required|in:test,live',
+            'sales_commission' => 'nullable|numeric|min:0|max:50',
         ]);
 
         foreach ($this->kpayKeys as $key) {
@@ -45,8 +47,9 @@ class SettingController extends Controller
         }
 
         Setting::set('kpay_mode', $validated['kpay_mode']);
+        Setting::set('sales_commission', $validated['sales_commission'] ?? '5');
 
-        return back()->with('success', 'Configuration KPay mise a jour.');
+        return back()->with('success', 'Configuration mise a jour.');
     }
 
     public function testConnection()

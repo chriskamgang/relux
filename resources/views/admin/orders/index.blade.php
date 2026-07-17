@@ -48,7 +48,12 @@
                     <td style="font-size:13px;">{{ Str::limit($order->product->title ?? '-', 25) }}</td>
                     <td style="font-size:13px;">{{ $order->buyer->name ?? '-' }}</td>
                     <td style="font-size:13px;">{{ $order->seller->name ?? '-' }}</td>
-                    <td style="font-weight:600;">{{ number_format($order->amount) }} FCFA</td>
+                    <td>
+                        <div style="font-weight:600;">{{ number_format($order->amount) }} FCFA</div>
+                        @if($order->commission_amount > 0)
+                        <div style="font-size:11px;color:var(--gold);">{{ $order->commission_rate }}% = {{ number_format($order->commission_amount) }}</div>
+                        @endif
+                    </td>
                     <td>
                         <span class="badge-status badge-{{ $order->status }}">{{ ucfirst($order->status) }}</span>
                     </td>

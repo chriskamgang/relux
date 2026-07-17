@@ -11,7 +11,8 @@ class Order extends Model
 {
     protected $fillable = [
         'order_number', 'buyer_id', 'seller_id', 'product_id',
-        'amount', 'currency', 'payment_method', 'delivery_option',
+        'amount', 'commission_rate', 'commission_amount', 'seller_amount',
+        'currency', 'payment_method', 'delivery_option',
         'delivery_address', 'delivery_city', 'delivery_phone',
         'status', 'payment_status', 'transaction_id',
         'paid_at', 'shipped_at', 'delivered_at',
@@ -19,6 +20,9 @@ class Order extends Model
 
     protected $casts = [
         'amount' => 'decimal:2',
+        'commission_rate' => 'decimal:2',
+        'commission_amount' => 'decimal:2',
+        'seller_amount' => 'decimal:2',
         'paid_at' => 'datetime',
         'shipped_at' => 'datetime',
         'delivered_at' => 'datetime',

@@ -37,6 +37,28 @@
 
                     <hr>
 
+                    {{-- Commission --}}
+                    <div class="mb-4 p-3" style="background:#FAFBFC;border-radius:14px;border:1px solid #F1F3F5;">
+                        <label class="form-label" style="font-size:14px;font-weight:600;">
+                            <i class="bi bi-percent me-1 text-muted"></i> Commission sur les ventes
+                        </label>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="input-group" style="max-width:200px;">
+                                <input type="number" name="sales_commission" class="form-control" style="border-radius:10px 0 0 10px;font-size:18px;font-weight:700;text-align:center;"
+                                       value="{{ $commission }}" min="0" max="50" step="0.5">
+                                <span class="input-group-text" style="border-radius:0 10px 10px 0;font-weight:700;font-size:18px;background:var(--gold-light);color:var(--gold-dark);border-color:#F1F3F5;">%</span>
+                            </div>
+                            <div style="font-size:13px;color:#868E96;">
+                                Pourcentage preleve sur chaque vente.<br>
+                                <strong>Exemple :</strong> sur une vente de <strong>10 000 FCFA</strong> a <strong>{{ $commission }}%</strong>,
+                                Relux percoit <strong>{{ number_format(10000 * $commission / 100) }} FCFA</strong>,
+                                le vendeur recoit <strong>{{ number_format(10000 - 10000 * $commission / 100) }} FCFA</strong>.
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr>
+
                     {{-- API Key --}}
                     <div class="mb-3">
                         <label class="form-label" style="font-size:14px;font-weight:600;">

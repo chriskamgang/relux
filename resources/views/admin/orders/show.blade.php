@@ -34,6 +34,26 @@
                 </div>
             </div>
 
+            {{-- Commission --}}
+            @if($order->commission_rate > 0)
+            <div class="p-3 mb-4" style="background:#FAFBFC;border-radius:12px;border:1px solid #F1F3F5;">
+                <div class="row g-2" style="font-size:14px;">
+                    <div class="col-4 text-center">
+                        <div class="text-muted mb-1">Montant total</div>
+                        <div style="font-size:18px;font-weight:700;">{{ number_format($order->amount) }} FCFA</div>
+                    </div>
+                    <div class="col-4 text-center">
+                        <div class="text-muted mb-1">Commission ({{ $order->commission_rate }}%)</div>
+                        <div style="font-size:18px;font-weight:700;color:var(--gold);">{{ number_format($order->commission_amount) }} FCFA</div>
+                    </div>
+                    <div class="col-4 text-center">
+                        <div class="text-muted mb-1">Vendeur recoit</div>
+                        <div style="font-size:18px;font-weight:700;color:var(--green);">{{ number_format($order->seller_amount) }} FCFA</div>
+                    </div>
+                </div>
+            </div>
+            @endif
+
             {{-- Delivery --}}
             <h6 style="font-weight:600;" class="mb-3">Livraison</h6>
             <div class="row g-3" style="font-size:14px;">

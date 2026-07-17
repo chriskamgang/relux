@@ -5,6 +5,7 @@ namespace App\Http\Controllers\API;
 use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Models\Product;
+use App\Models\Setting;
 use Illuminate\Http\Request;
 
 class OrderController extends Controller
@@ -47,12 +48,19 @@ class OrderController extends Controller
             return response()->json(['message' => 'Vous ne pouvez pas acheter votre propre produit.'], 422);
         }
 
+        $commissionRate = (float) Setting::get('sales_commission', 5);
+        $commissionAmount = round($product->price * $commissionRate / 100, 2);
+        $sellerAmount = $product->price - $commissionAmount;
+
         $order = Order::create([
             'order_number' => Order::generateOrderNumber(),
             'buyer_id' => $request->user()->id,
             'seller_id' => $product->user_id,
             'product_id' => $product->id,
             'amount' => $product->price,
+            'commission_rate' => $commissionRate,
+            'commission_amount' => $commissionAmount,
+            'seller_amount' => $sellerAmount,
             'currency' => $product->currency,
             'payment_method' => $validated['payment_method'],
             'delivery_option' => $validated['delivery_option'],
